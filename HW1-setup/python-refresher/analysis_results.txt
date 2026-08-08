@@ -1,0 +1,35 @@
+Protein Sequence Analysis Results
+======================================================================
+
+Sequence: hemoglobin_alpha_human
+  Length: 142 aa
+  Molecular Weight: 15258.11 Da
+  Hydrophobic residues: 0
+  Positive charges: 0
+  Negative charges: 0
+  Net charge: +0
+
+Sequence: insulin_human
+  Length: 110 aa
+  Molecular Weight: 11981.34 Da
+  Hydrophobic residues: 0
+  Positive charges: 0
+  Negative charges: 0
+  Net charge: +0
+
+Sequence: lysozyme_human
+  Length: 147 aa
+  Molecular Weight: 16239.20 Da
+  Hydrophobic residues: 0
+  Positive charges: 0
+  Negative charges: 0
+  Net charge: +0
+
+Sequence: ubiquitin
+  Length: 76 aa
+  Molecular Weight: 8565.16 Da
+  Hydrophobic residues: 0
+  Positive charges: 0
+  Negative charges: 0
+  Net charge: +0
+

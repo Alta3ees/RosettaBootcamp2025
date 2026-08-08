@@ -32,7 +32,7 @@ def read_fasta(filename):
 
         Returns: {'protein1': 'ACDEFG', 'protein2': 'HIKLMN'}
     """
-    sequences = {}
+    
 
     # TODO: Implement this function
     # Hints:
@@ -43,8 +43,36 @@ def read_fasta(filename):
     # 5. Store sequences in the dictionary with header as key
 
     try:
-        # TODO: Open and parse the file
-        pass
+        sequences = {}
+        current_header = None
+        current_seq_lines = []
+
+        with open(filename, 'r') as file:
+            for line in file:
+                line = line.strip()
+                
+                # Skip empty lines
+                if not line:
+                    continue
+                
+                if line.startswith('>'):
+                    # If we were already tracking a sequence, save it before starting the new one
+                    if current_header is not None:
+                        sequences[current_header] = "".join(current_seq_lines)
+                        current_seq_lines = []
+                    
+                    # Store the new header (removing the '>' symbol)
+                    current_header = line[1:]
+                else:
+                    # Append sequence lines to the current list
+                    current_seq_lines.append(line)
+            
+            # Don't forget to save the very last sequence in the file!
+            if current_header is not None:
+                sequences[current_header] = "".join(current_seq_lines)
+
+        return sequences
+
     except FileNotFoundError:
         print(f"Error: File '{filename}' not found!")
         return {}
@@ -64,7 +92,13 @@ def print_fasta_stats(sequences):
     # Print:
     # - Total number of sequences
     # - For each sequence: header, length, first 50 amino acids
-    pass
+    print(f"Total number of sequences: {len(sequences)}\n")
+
+    for header, sequence in sequences.items():
+        length = len(sequence)
+        first_50 = sequence[:50]
+
+        print(f"first 50 aa:{first_50}")
 
 
 # Test your functions

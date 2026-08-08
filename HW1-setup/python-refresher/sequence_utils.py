@@ -34,7 +34,13 @@ def molecular_weight(protein_seq):
     # TODO: Implement this function
     # Hint: Loop through the sequence and sum up the weights
     # Hint: Subtract 18.01 for each peptide bond (number of residues - 1) to account for water loss
-    pass
+    tot_weight = 0.0
+    water_bonds_weight = 18.01 * (len(protein_seq)-1)
+    for amino_acid in protein_seq:
+        if amino_acid in aa_weights:
+            tot_weight +=aa_weights[amino_acid]
+
+    return tot_weight - water_bonds_weight
 
 
 # Exercise 2: Count Hydrophobic Residues
@@ -59,7 +65,13 @@ def count_hydrophobic(protein_seq):
 
     # TODO: Implement this function
     # Hint: Use a for loop or sum() with a generator expression
-    pass
+    count = 0
+    for aa in protein_seq:
+        for item in hydrophobic:
+            if aa == item:
+                count += 1
+
+    return count 
 
 
 # Exercise 3: Find Motif Positions
@@ -81,7 +93,13 @@ def find_motif(seq, motif):
     """
     # TODO: Implement this function
     # Hint: Loop through the sequence and check if seq[i:i+len(motif)] == motif
-    pass
+    positions = []
+    motif_len = len(motif)
+    for iter in range (len(seq) - motif_len + 1):
+        if seq[iter:iter+motif_len] == motif:
+            positions.append(iter)
+
+    return positions
 
 
 # Exercise 4: Calculate Isoelectric Point (Simplified)
@@ -108,8 +126,16 @@ def count_charged_residues(protein_seq):
 
     # TODO: Implement this function
     # Return a tuple of (number of positive, number of negative)
-    pass
+    pos = 0
+    neg = 0
+    for aa in protein_seq:
+        if aa in positive:
+            pos += 1
+        elif aa in negative:
+            neg +=1
+        
 
+    return (pos,neg)
 
 # Test your functions
 if __name__ == "__main__":

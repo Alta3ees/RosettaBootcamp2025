@@ -40,7 +40,13 @@ def analyze_sequences(sequences):
 
     for header, sequence in sequences.items():
         # TODO: Implement analysis for each sequence
-        pass
+        results[header]={
+            "length": len(sequence),
+            "molecular_weight": sequence_utils.molecular_weight(sequence),
+            "hydrophobic_count": sequence_utils.count_hydrophobic(sequence),
+            "positive_charge": sequence_utils.count_charged_residues(sequence),
+            "negative_charge": sequence_utils.count_charged_residues(sequence)
+        }
 
     return results
 
@@ -62,17 +68,14 @@ def write_results(results, output_file="analysis_results.txt"):
             f.write("Protein Sequence Analysis Results\n")
             f.write("=" * 70 + "\n\n")
 
-            # TODO: Write each sequence's results
-            # Example format:
-            # Sequence: protein_name
-            #   Length: 150 aa
-            #   Molecular Weight: 16543.21 Da
-            #   Hydrophobic residues: 45
-            #   Positive charges: 12
-            #   Negative charges: 15
-            #   Net charge: -3
-            #
-            pass
+            for header, metrics in results.items():
+                f.write(f"Sequence: {header}\n")
+                f.write(f"  Length: {metrics.get('length', 0)} aa\n")
+                f.write(f"  Molecular Weight: {metrics.get('molecular_weight', 0.0):.2f} Da\n")
+                f.write(f"  Hydrophobic residues: {metrics.get('hydrophobic', 0)}\n")
+                f.write(f"  Positive charges: {metrics.get('positive_charges', 0)}\n")
+                f.write(f"  Negative charges: {metrics.get('negative_charges', 0)}\n")
+                f.write(f"  Net charge: {metrics.get('net_charge', 0):+d}\n\n")
 
         print(f"\nResults written to {output_file}")
 
